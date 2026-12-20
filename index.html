@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Francis portfolio</title>
+<meta name="claude:search" content="Personal portfolio of an M.Tech VLSI student and electronics engineer. A three-panel opening with an animated 4-bit array multiplier illustration and a profile card, then projects with expandable details, experience, education, skills, credentials and contact. Black and gold editorial look with serif headings and monospaced labels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Barlow+Semi+Condensed:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: warm-black editorial dossier with gold. Serif display, condensed body, mono labels.
+   Layout: header bar, three ruled panels (intro | live study | profile card), works strip, then ruled sections. */
+:root{
+  --bg:#0a0a0b; --panel:#101012; --line:#25221b; --ink:#f2ead8; --mute:#9b927f; --gold:#c9a45c; --gold2:#e9cd8f; --glow:rgba(201,164,92,.14);
+  --serif:'Cormorant Garamond',Georgia,serif; --body:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:3px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.gold{color:var(--gold)}
+.mute{color:var(--mute)}
+
+.aurora,#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.aurora{overflow:hidden}
+.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.17;background:radial-gradient(circle,#c9a45c,transparent 65%);left:-22vmax;top:-26vmax;animation:drift 52s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(circle,#6fd0ff,transparent 65%);opacity:.075;left:auto;top:auto;right:-18vmax;bottom:-24vmax;animation-duration:70s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(22vmax,14vmax) scale(1.3)}}
+.glow{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(201,164,92,.09),transparent 64%);will-change:transform;opacity:0;transition:opacity .5s}
+.glow.on{opacity:1}
+main,.bigico{position:relative}
+.tip{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translate(-50%,6px);white-space:nowrap;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--gold2);background:#17130c;border:1px solid #6a5830;border-radius:8px;padding:8px 13px;box-shadow:0 14px 30px -12px #000;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
+.tip::after{content:"";position:absolute;top:100%;left:50%;width:9px;height:9px;background:#17130c;border-right:1px solid #6a5830;border-bottom:1px solid #6a5830;transform:translate(-50%,-5px) rotate(45deg)}
+.tip-l{left:0;transform:translate(0,6px)}.tip-l::after{left:46px}
+.tip-r{left:auto;right:0;transform:translate(0,6px)}.tip-r::after{left:auto;right:37px;transform:translate(0,-5px) rotate(45deg)}
+.bigico:hover .tip,.bigico:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.bigico:hover .tip-l,.bigico:focus-visible .tip-l,.bigico:hover .tip-r,.bigico:focus-visible .tip-r{transform:translate(0,0)}
+button.bigico{appearance:none;-webkit-appearance:none;font:inherit;cursor:pointer;padding:0}
+.bigwrap{position:relative}
+.bigwrap:hover .bigico,.bigwrap.open .bigico,.bigwrap:has(:focus-visible) .bigico{transform:translateY(-6px);background:var(--gold);color:#17110a;border-color:var(--gold2);box-shadow:0 22px 40px -16px rgba(201,164,92,.55)}
+.pop{position:absolute;bottom:100%;left:50%;padding-bottom:16px;transform:translate(-50%,6px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:8}
+.pop-l{left:0;transform:translate(0,6px)}
+.bigwrap:hover .pop,.bigwrap:has(:focus-visible) .pop,.bigwrap.open .pop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.bigwrap:hover .pop-l,.bigwrap:has(:focus-visible) .pop-l,.bigwrap.open .pop-l{transform:translate(0,0)}
+.popin{position:relative;display:flex;align-items:center;gap:12px;white-space:nowrap;background:#17130c;border:1px solid #6a5830;border-radius:12px;padding:8px 8px 8px 16px;box-shadow:0 16px 34px -12px #000}
+.popin::after{content:"";position:absolute;top:100%;left:50%;width:10px;height:10px;background:#17130c;border-right:1px solid #6a5830;border-bottom:1px solid #6a5830;transform:translate(-50%,-5px) rotate(45deg)}
+.pop-l .popin::after{left:46px}
+.val{font-family:var(--mono);font-size:14px;letter-spacing:.03em;color:var(--gold2)}
+.copy{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);background:rgba(201,164,92,.1);border:1px solid #6a5830;border-radius:8px;padding:8px 12px;cursor:pointer;transition:background .2s,color .2s}
+.copy:hover{background:var(--gold);color:#17110a}
+.copy.done{background:var(--gold);color:#17110a;border-color:var(--gold2)}
+.sitefoot{position:relative;z-index:1}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--gold),#6fd0ff);box-shadow:0 0 10px rgba(201,164,92,.6)}
+@media (hover:none){.glow{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(10,10,11,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;padding:14px 32px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.mark{font-family:var(--serif);font-size:48px;line-height:.8;color:var(--gold);font-weight:600}
+.brand b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.05;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.nav{display:flex;justify-content:center;gap:30px}
+.nav a{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav a span{color:var(--gold);margin-right:6px}
+.nav a:hover,.nav a.on{color:var(--gold2);border-color:var(--gold)}
+.status{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.status .mono{font-size:11.5px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.led{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.pillbtn{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid #3b3427;background:#131210;padding:10px 16px;border-radius:6px;transition:border-color .2s,color .2s}
+.pillbtn:hover{border-color:var(--gold);color:var(--gold2)}
+@media (max-width:1180px){.top .in{grid-template-columns:1fr auto;padding:12px 20px;gap:12px}.nav{grid-column:1/-1;order:3;justify-content:flex-start;overflow-x:auto;gap:22px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.status .mono{display:none}}
+@media (max-width:520px){.brand small{display:none}.mark{font-size:40px}.brand b{font-size:22px}}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top"><span class="mark">K</span><span><b>KIRAN FRANCIS</b><small>Microelectronics &amp; VLSI Design</small></span></a>
+    <nav class="nav" aria-label="Sections"><!-- menu labels without numbers -->
+      <a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="status">
+      <span class="mono"><i class="led"></i>M.Tech · NIT Calicut // Class of 2028</span>
+      <a class="pillbtn" href="#contact">Get in touch →</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.stage>*{padding:44px 36px;min-width:0}
+.stage>*+*{border-left:1px solid var(--line)}
+.intro h1{font-size:clamp(52px,5.8vw,98px);line-height:.92;letter-spacing:.005em;margin:70px 0 36px;text-transform:uppercase;font-weight:500;overflow-wrap:anywhere}
+.tagline{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.3vw,32px);line-height:1.22;color:#e9dfc6;margin:0 0 26px}
+.bio{font-size:19px;color:#d4cbb6;margin:0 0 26px}
+.fields{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 18px}
+.fields span{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.fields span::before{content:"◆ ";font-size:9px}
+.study .cap{margin:0 0 6px}
+.study .cap b{font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.study .cap b em{font-style:normal;color:var(--gold);margin-right:8px}
+.study .sub{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0}
+#die{display:block;width:100%;aspect-ratio:1/1;max-height:560px;margin:10px auto 0;background:radial-gradient(circle at 50% 50%,rgba(201,164,92,.13),transparent 62%)}
+.iconrow{display:flex;flex-wrap:wrap;gap:18px}
+.bigico{width:92px;height:92px;border-radius:20px;display:grid;place-items:center;color:var(--gold2);border:1px solid #4a3d20;background:linear-gradient(180deg,rgba(201,164,92,.1),rgba(201,164,92,.02)),#100d08;box-shadow:0 18px 34px -20px #000;transition:transform .25s,background .25s,color .25s,box-shadow .25s,border-color .25s}
+.bigico:hover{transform:translateY(-6px);background:var(--gold);color:#17110a;border-color:var(--gold2);box-shadow:0 22px 40px -16px rgba(201,164,92,.55)}
+.study .foot{color:var(--mute);font-size:16px;margin:8px 0 0}
+.dossier{position:relative;overflow:hidden;border:1px solid #3d3320;border-radius:20px;background:radial-gradient(120% 70% at 100% 0%,rgba(201,164,92,.18),transparent 60%),linear-gradient(180deg,#17130c,#0e0b07);padding:26px;box-shadow:0 30px 60px -34px #000,inset 0 1px 0 rgba(233,205,143,.14)}
+.dhead{display:flex;align-items:center;gap:16px}
+.avatar{flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:30px;color:var(--gold2);background:#1b160d;border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(201,164,92,.12),0 0 28px rgba(201,164,92,.28)}
+.dname h2{font-size:32px;line-height:1.02}
+.drole{margin:4px 0 0;font-size:16px;line-height:1.3;color:var(--mute)}
+.chipnow{display:inline-flex;align-items:center;gap:8px;margin:20px 0 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);border:1px solid #4a3d20;background:rgba(201,164,92,.08);border-radius:999px;padding:5px 12px}
+.actions{display:grid;gap:10px;margin:20px 0 22px}
+.btn-main,.btn-ghost{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:12px;font:500 18px var(--body);letter-spacing:.01em;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn-main{background:linear-gradient(180deg,#f3dba0,#c9a45c);color:#1a1409;box-shadow:0 12px 26px -12px rgba(201,164,92,.8)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(233,205,143,.85)}
+.btn-ghost{border:1px solid #4a3d20;background:rgba(255,255,255,.03);color:var(--gold2)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(201,164,92,.1)}
+.btn-main svg,.btn-ghost svg{flex:none}
+.btn-main .go,.btn-ghost .go{transition:transform .2s}
+.btn-main:hover .go{transform:translateX(4px)}
+.btn-ghost:hover .go{transform:translateY(3px)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:rgba(255,255,255,.035);border:1px solid #2c2618;border-radius:12px;padding:12px 14px;min-width:0}
+.tile small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.tile b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.1;color:var(--ink)}
+.chips{margin-top:20px}
+.chips h3{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:0 0 9px}
+.chips div{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.chips span{font-size:15px;border:1px solid #3b3427;background:rgba(255,255,255,.03);border-radius:999px;padding:3px 12px;color:#e9dfc6}
+.socials{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:18px;border-top:1px solid #2c2618}
+.socials>span{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.socials div{display:flex;gap:10px}
+.ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid #4a3d20;color:var(--gold2);background:rgba(255,255,255,.03);transition:background .2s,color .2s,transform .2s}
+.ico:hover{background:var(--gold);color:#17110a;transform:translateY(-2px)}
+@media (max-width:1180px){.stage{grid-template-columns:1fr 1fr}.stage>*+*{border-left:0}.study{border-left:1px solid var(--line)!important}.profile{grid-column:1/-1;border-top:1px solid var(--line)}.intro h1{margin-top:20px}}
+@media (max-width:760px){.stage{grid-template-columns:1fr}.stage>*{padding:34px 20px}.study{border-left:0!important;border-top:1px solid var(--line)}}
+</style>
+<main id="top">
+<section class="stage">
+  <div class="intro">
+    <h1>Kiran<br>Francis</h1>
+    <div class="fields" aria-label="Fields of interest"><span>Physical Design</span><span>Digital IC Design</span><span>ASIC Design</span><span>Static Timing Analysis</span></div>
+  </div>
+
+  <div class="study">
+    <p class="cap"><b>Live study: 4-bit array multiplier</b></p>
+    <p class="sub">Canvas illustration · partial-product array · signals simulated for display</p>
+    <canvas id="die" role="img" aria-label="Animated 4 by 4 array of adder cells with a signal wave moving across them"></canvas>
+    <p class="foot">Full-custom layout in GPDK090 // DRC and LVS clean</p>
+  </div>
+
+  <aside class="profile" aria-label="Profile card">
+    <div class="dossier">
+      <div class="dhead">
+        <div class="avatar" aria-hidden="true">KF</div>
+        <div class="dname"><h2>Kiran Francis</h2><p class="drole">M.Tech · Microelectronics &amp; VLSI Design</p></div>
+      </div>
+      <span class="chipnow"><i class="led"></i>NIT Calicut · Class of 2028</span>
+      <div class="actions">
+        <a class="btn-main" href="mailto:kiran_m260402ec@nitc.ac.in">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <span>Email me</span>
+          <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn-ghost" href="#projects">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="14.5" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="14.5" width="7.5" height="5.5" rx="1.5"/></svg>
+          <span>View projects</span>
+          <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="tiles">
+        <div class="tile"><small>Institute</small><b>NIT Calicut</b></div>
+        <div class="tile"><small>Graduating</small><b>2028</b></div>
+        <div class="tile"><small>Internship</small><b>Techolution</b></div>
+        <div class="tile"><small>Focus</small><b>Physical Design</b></div>
+      </div>
+      <div class="chips">
+        <h3>Core skills</h3>
+        <div><span>Physical Design Flow</span><span>Digital Design</span><span>Physical Verification</span><span>Verilog HDL</span></div>
+        <h3>Tools</h3>
+        <div><span>Cadence Virtuoso</span><span>Xilinx Vivado</span><span>Altium Designer</span><span>Linux</span></div>
+      </div>
+      <div class="socials">
+        <span>Find me</span>
+        <div>
+          <a class="ico" href="mailto:kiran_m260402ec@nitc.ac.in" aria-label="Email Kiran Francis" title="Email"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a class="ico" href="https://linkedin.com/in/kiran-francis-aa026a18b" target="_blank" rel="noopener" aria-label="LinkedIn profile of Kiran Francis" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a class="ico" href="tel:+917306422403" aria-label="Call +91 7306422403" title="+91 7306422403"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<style>
+.strip{display:block;border-bottom:1px solid var(--line)}
+.strip>*{padding:30px 36px 36px;min-width:0}
+.strip>*+*{border-left:1px solid var(--line)}
+.strip h2{font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{display:flex;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;text-decoration:none;min-height:150px;transition:border-color .25s,transform .25s}
+.work:hover{border-color:var(--gold);transform:translateY(-3px)}
+.work .t{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.work .t em{font-style:normal;color:var(--gold);margin-right:6px}
+.work p{margin:8px 0 0;font-size:16px;color:#c9c0ab;line-height:1.35}
+.work .ok{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--gold2)}
+.work svg{flex:none;width:76px;height:76px;border:1px solid var(--line);border-radius:8px;background:#0c0b09}
+.cred-mini{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.cred-mini li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.35}
+.cred-mini li:first-child{padding-top:0}
+.cred-mini small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:1180px){.strip{grid-template-columns:1fr}.strip>*+*{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:860px){.works{grid-template-columns:1fr}.strip>*{padding:28px 20px}}
+</style>
+<section class="strip">
+  <div>
+    <h2>Selected works</h2>
+    <div class="works">
+      <a class="work" href="#projects"><div><div class="t">Array multiplier</div><p>4-bit CMOS multiplier, Cadence Virtuoso, GPDK090</p><span class="ok">DRC ✓ LVS ✓</span></div>
+        <svg viewBox="0 0 76 76" aria-hidden="true"><g fill="none" stroke="#c9a45c" stroke-width="1.4"><rect x="12" y="12" width="12" height="12" rx="2"/><rect x="32" y="12" width="12" height="12" rx="2"/><rect x="52" y="12" width="12" height="12" rx="2"/><rect x="12" y="32" width="12" height="12" rx="2"/><rect x="32" y="32" width="12" height="12" rx="2" fill="rgba(201,164,92,.3)"/><rect x="52" y="32" width="12" height="12" rx="2"/><rect x="12" y="52" width="12" height="12" rx="2"/><rect x="32" y="52" width="12" height="12" rx="2"/><rect x="52" y="52" width="12" height="12" rx="2"/></g></svg></a>
+      <a class="work" href="#projects"><div><div class="t">FSM calculator</div><p>Keypad calculator with OLED on the ZedBoard, Verilog and Vivado</p><span class="ok">Ongoing</span></div>
+        <svg viewBox="0 0 76 76" aria-hidden="true"><g fill="none" stroke="#c9a45c" stroke-width="1.4"><circle cx="18" cy="22" r="8"/><circle cx="58" cy="22" r="8"/><circle cx="38" cy="56" r="8" fill="rgba(201,164,92,.3)"/><path d="M26 22h24M24 29l9 20M52 29l-9 20"/></g></svg></a>
+      <a class="work" href="#projects"><div><div class="t">Square root unit</div><p>Non-restoring algorithm, all 16 cases verified on the DE2-115 FPGA</p><span class="ok">Verilog RTL</span></div>
+        <svg viewBox="0 0 76 76" aria-hidden="true"><g fill="none" stroke="#c9a45c" stroke-width="1.4"><path d="M12 40l8 14 10-34h34"/><rect x="40" y="30" width="6" height="10" fill="rgba(201,164,92,.3)"/><rect x="50" y="30" width="6" height="10"/><rect x="40" y="46" width="6" height="10"/><rect x="50" y="46" width="6" height="10" fill="rgba(201,164,92,.3)"/></g></svg></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:84px 36px;border-bottom:1px solid var(--line)}
+.sec .in{max-width:1180px;margin:0 auto}
+.sec .hd{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+.sec .hd .mono{color:var(--gold)}
+.sec h2{font-size:clamp(36px,4.6vw,60px);line-height:1;text-transform:uppercase}
+@media (max-width:760px){.sec{padding:60px 20px}}
+</style>
+
+<style>
+.tl{list-style:none;margin:0;padding:0 0 0 28px;border-left:1px solid #4a3d20;display:grid;gap:18px;max-width:900px}
+.tl li{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 24px}
+.tl li::before{content:"";position:absolute;left:-35px;top:27px;width:11px;height:11px;background:var(--bg);border:2px solid var(--gold);transform:rotate(45deg)}
+.tl li.now::before{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.tl h3{font-size:23px;line-height:1.2}
+.tl .where{color:var(--mute);font-size:17px}
+.tl .yr{font-family:var(--mono);font-size:13px;color:var(--gold2);text-align:right;grid-row:1;grid-column:2;text-transform:uppercase}
+.tl .score{font-family:var(--mono);font-size:13px;color:var(--ink);grid-column:2;grid-row:2;text-align:right}
+@media (max-width:560px){.tl li{grid-template-columns:1fr}.tl .yr,.tl .score{grid-column:1;grid-row:auto;text-align:left}}
+</style>
+<section class="sec" id="education">
+  <div class="in">
+    <div class="hd"><h2>Education</h2></div>
+    <ol class="tl">
+      <li class="now"><h3>M.Tech, Microelectronics and VLSI Design</h3><span class="yr">Expected 2028</span><span class="where">National Institute of Technology, Calicut</span></li>
+      <li><h3>B.Tech, Electrical and Electronics Engineering</h3><span class="yr">2023</span><span class="where">Govt. Model Engineering College, Thrikkakara, Kerala (KTU)</span><span class="score">Score 8.67</span></li>
+      <li><h3>Class XII</h3><span class="yr">2018</span><span class="where">St. Joseph's HSS Pullurampara, Kerala</span><span class="score">95.3%</span></li>
+      <li><h3>Class X</h3><span class="yr">2016</span><span class="where">Marian English Medium School, Anakkampoyil, Kerala</span><span class="score">Score 10</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.job{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:30px;max-width:900px}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
+.job h3{font-size:28px;line-height:1.15}
+.job .co{color:var(--gold2);font-size:19px;margin:4px 0 0}
+.dur{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2);border:1px solid #6a5830;border-radius:5px;padding:5px 12px;height:fit-content}
+.job .techs{margin-top:20px}
+</style>
+<section class="sec" id="experience">
+  <div class="in">
+    <div class="hd"><h2>Experience</h2></div>
+    <article class="job">
+      <header><div><h3>Electronics Hardware Engineering Intern</h3><p class="co">Techolution India Pvt Ltd.</p></div><span class="dur">8 months</span></header>
+      <ul>
+        <li>Led research and development work on robotic systems, including the design of PCBs for their electronics, using EDA tools such as Altium Designer.</li>
+        <li>Built fully functional multilayer PCBs with complete schematics and layout, and carried out all physical verification, including LVS and DRC.</li>
+        <li>Created essential hardware components that formed the foundation for robust robotic systems.</li>
+        <li>Assembled hardware components into working electronic systems.</li>
+        <li>Tested and debugged hardware to ensure the functionality and reliability of the electronic systems.</li>
+      </ul>
+      <div class="techs"><span class="tech">Altium Designer</span><span class="tech">KiCad</span></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:9px 15px;cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--ink);border-color:#4a4331}
+.filters button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#120e05}
+.expall{margin-left:auto;border-style:dashed!important}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s}
+.card:hover{border-color:#6a5830}
+.card[hidden]{display:none}
+.card.wide{grid-column:1/-1}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:5px;padding:3px 9px;color:var(--mute)}
+.pill.live{color:var(--gold2);border-color:#6a5830}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card h3{font-size:25px;line-height:1.15}
+.more{flex:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);background:rgba(201,164,92,.07);border:1px solid #6a5830;border-radius:6px;padding:8px 12px;cursor:pointer;transition:background .2s}
+.more:hover{background:rgba(201,164,92,.16)}
+.more i{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+.more[aria-expanded="true"] i{transform:rotate(-135deg) translate(-2px,-2px)}
+.body{display:flex;flex-direction:column;gap:14px;border-top:1px dashed #3a3324;padding-top:16px}
+.body[hidden]{display:none}
+.card ul,.job ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.card li,.job li{padding-left:20px;position:relative;font-size:17px;color:#d1c8b3;line-height:1.45}
+.card li::before,.job li::before{content:"◆";position:absolute;left:0;top:3px;color:var(--gold);font-size:9px}
+.tech{font-family:var(--mono);font-size:12px;color:var(--gold2);background:rgba(201,164,92,.08);border-radius:5px;padding:4px 9px;display:inline-block;margin:0 4px 6px 0}
+.verify{display:flex;gap:8px}
+.verify span{font-family:var(--mono);font-size:12px;color:#120e05;background:var(--gold);border-radius:5px;padding:3px 9px;font-weight:500}
+.fsm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.fsm b{font-weight:400;border:1px solid var(--line);border-radius:5px;padding:4px 8px;color:var(--ink)}
+.anim{position:relative;border:1px solid #2c2618;border-radius:10px;padding:10px 12px 8px;background:linear-gradient(rgba(201,164,92,.05) 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,rgba(201,164,92,.05) 1px,transparent 1px) 0 0/18px 100%,#0b0907}
+.anim svg{display:block;width:100%;height:auto;max-height:190px}
+.animcap{display:block;margin-top:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#6f6753}
+.anim .t{font:500 9px var(--mono);fill:#9b927f;letter-spacing:.04em}
+.anim .tg{font:500 9px var(--mono);fill:#e9cd8f;letter-spacing:.04em}
+.mc{fill:#1b160d;stroke:#6a5830;stroke-width:1;animation:cellp 2.4s ease-in-out infinite;animation-delay:calc(var(--d)*.28s)}
+@keyframes cellp{0%,38%,100%{fill:#1b160d;stroke:#6a5830}14%{fill:#c9a45c;stroke:#e9cd8f}}
+.nd{fill:#17130c;stroke:#6a5830;stroke-width:1;animation:ndp 3.2s ease-in-out infinite;animation-delay:calc(var(--d)*.8s)}
+@keyframes ndp{0%,35%,100%{fill:#17130c;stroke:#6a5830}12%{fill:rgba(201,164,92,.45);stroke:#e9cd8f}}
+.sqrt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;min-height:130px}
+.sqrt .bits{display:flex;gap:6px}
+.sqrt .bit{width:30px;height:46px;border:1px solid #6a5830;border-radius:6px;display:grid;place-items:center;font:500 16px var(--mono);color:#6f6753;background:#17130c;transition:background .25s,color .25s,box-shadow .25s}
+.sqrt .bit.on{background:rgba(201,164,92,.28);color:#f3dba0;box-shadow:0 0 14px rgba(201,164,92,.35)}
+.sqrt .arr{color:var(--gold);font-family:var(--mono)}
+.sqrt .root{font:500 30px var(--mono);color:#f3dba0;border:1px solid #6a5830;border-radius:8px;min-width:52px;height:60px;display:grid;place-items:center;background:#120e07;text-shadow:0 0 14px rgba(233,205,143,.7)}
+.sqrt .eq{font:500 12px var(--mono);letter-spacing:.05em;color:var(--mute);width:100%;text-align:center}
+.anim .mc,.anim .nd,.anim .bit{cursor:pointer}
+.anim .mc:hover,.anim .nd:hover{fill:rgba(111,208,255,.5)!important;stroke:#6fd0ff!important;filter:drop-shadow(0 0 6px rgba(111,208,255,.7))}
+.sqrt .bit:hover{border-color:#6fd0ff;color:#bdebff;background:rgba(111,208,255,.22);box-shadow:0 0 14px rgba(111,208,255,.4)}
+.bulb{animation:bulb 3.6s ease-in-out infinite}
+@keyframes bulb{0%,45%,100%{fill:#1b160d;stroke:#6a5830}60%,90%{fill:#f3dba0;stroke:#e9cd8f}}
+.halo{animation:halo 3.6s ease-in-out infinite;opacity:0}
+@keyframes halo{0%,45%,100%{opacity:0}60%,90%{opacity:.35}}
+.ping{animation:ping 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.head{flex-direction:column}}
+</style>
+<section class="sec" id="projects">
+  <div class="in">
+    <div class="hd"><h2>Projects</h2></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="vlsi" aria-pressed="false">VLSI &amp; layout</button>
+      <button type="button" data-f="fpga" aria-pressed="false">FPGA &amp; RTL</button>
+      <button type="button" data-f="embedded" aria-pressed="false">Robotics &amp; IoT</button>
+    </div>
+    <div class="grid">
+      <article class="card wide" data-t="vlsi">
+        <div class="ctop"><div class="meta"><span class="pill">Individual project</span><span class="pill">VLSI</span></div><div class="verify"><span>DRC clean</span><span>LVS clean</span></div></div>
+        <h3>Design and Layout Implementation of a 4-bit Array Multiplier</h3>
+        <div class="anim" aria-hidden="true"><svg viewBox="0 0 400 150" role="img"><rect class="mc" style="--d:0" x="118" y="11" width="44" height="26" rx="5"/><text class="t" x="140" y="27" text-anchor="middle">FA</text><rect class="mc" style="--d:1" x="170" y="11" width="44" height="26" rx="5"/><text class="t" x="192" y="27" text-anchor="middle">FA</text><rect class="mc" style="--d:2" x="222" y="11" width="44" height="26" rx="5"/><text class="t" x="244" y="27" text-anchor="middle">FA</text><rect class="mc" style="--d:3" x="274" y="11" width="44" height="26" rx="5"/><text class="t" x="296" y="27" text-anchor="middle">FA</text><rect class="mc" style="--d:1" x="118" y="45" width="44" height="26" rx="5"/><text class="t" x="140" y="61" text-anchor="middle">FA</text><rect class="mc" style="--d:2" x="170" y="45" width="44" height="26" rx="5"/><text class="t" x="192" y="61" text-anchor="middle">FA</text><rect class="mc" style="--d:3" x="222" y="45" width="44" height="26" rx="5"/><text class="t" x="244" y="61" text-anchor="middle">FA</text><rect class="mc" style="--d:4" x="274" y="45" width="44" height="26" rx="5"/><text class="t" x="296" y="61" text-anchor="middle">FA</text><rect class="mc" style="--d:2" x="118" y="79" width="44" height="26" rx="5"/><text class="t" x="140" y="95" text-anchor="middle">FA</text><rect class="mc" style="--d:3" x="170" y="79" width="44" height="26" rx="5"/><text class="t" x="192" y="95" text-anchor="middle">FA</text><rect class="mc" style="--d:4" x="222" y="79" width="44" height="26" rx="5"/><text class="t" x="244" y="95" text-anchor="middle">FA</text><rect class="mc" style="--d:5" x="274" y="79" width="44" height="26" rx="5"/><text class="t" x="296" y="95" text-anchor="middle">FA</text><rect class="mc" style="--d:3" x="118" y="113" width="44" height="26" rx="5"/><text class="t" x="140" y="129" text-anchor="middle">FA</text><rect class="mc" style="--d:4" x="170" y="113" width="44" height="26" rx="5"/><text class="t" x="192" y="129" text-anchor="middle">FA</text><rect class="mc" style="--d:5" x="222" y="113" width="44" height="26" rx="5"/><text class="t" x="244" y="129" text-anchor="middle">FA</text><rect class="mc" style="--d:6" x="274" y="113" width="44" height="26" rx="5"/><text class="t" x="296" y="129" text-anchor="middle">FA</text><text class="tg" x="14" y="68">A3–A0</text><text class="t" x="14" y="82">× B3–B0</text><path d="M92 75h14" stroke="#6a5830"/><text class="tg" x="340" y="68">P7–P0</text><text class="t" x="340" y="82">product</text><path d="M330 75h-6" stroke="#6a5830"/></svg><span class="animcap">Illustrative animation</span></div>
+        <ul>
+          <li>Designed a 4-bit array multiplier in CMOS logic at transistor level, using hierarchical gate-based construction.</li>
+          <li>Built inverter, NAND and XOR gates, then used them to make full adders and a 4-bit ripple-carry adder architecture.</li>
+          <li>Completed the full-custom layout and reached DRC and LVS clean verification in GPDK090.</li>
+        </ul>
+        <div class="techs"><span class="tech">CMOS GPDK090</span><span class="tech">Cadence Virtuoso</span><span class="tech">Spectre</span><span class="tech">DRC/LVS</span></div>
+      </article>
+
+      <article class="card" data-t="fpga">
+        <div class="ctop"><div class="meta"><span class="pill">Team of 3</span><span class="pill live">Ongoing</span></div></div>
+        <h3>FSM-Based Keypad Calculator on the ZedBoard FPGA with OLED Display</h3>
+        <div class="anim" aria-hidden="true"><svg viewBox="0 0 400 150" role="img"><rect class="nd" style="--d:0" x="12" y="50" width="82" height="44" rx="7"/><text class="tg" x="53" y="69" text-anchor="middle">KEYPAD</text><text class="t" x="53" y="82" text-anchor="middle">SCANNER</text><path d="M94 72h16" stroke="#6a5830"/><text class="t" x="102" y="45" text-anchor="middle" style="font-size:7px">req/ack</text><rect class="nd" style="--d:1" x="110" y="50" width="82" height="44" rx="7"/><text class="tg" x="151" y="69" text-anchor="middle">CALC</text><text class="t" x="151" y="82" text-anchor="middle">CONTROLLER</text><path d="M192 72h16" stroke="#6a5830"/><text class="t" x="200" y="45" text-anchor="middle" style="font-size:7px">req/ack</text><rect class="nd" style="--d:2" x="208" y="50" width="82" height="44" rx="7"/><text class="tg" x="249" y="69" text-anchor="middle">BIN → BCD</text><text class="t" x="249" y="82" text-anchor="middle">CONVERTER</text><path d="M290 72h16" stroke="#6a5830"/><text class="t" x="298" y="45" text-anchor="middle" style="font-size:7px">req/ack</text><rect class="nd" style="--d:3" x="306" y="50" width="82" height="44" rx="7"/><text class="tg" x="347" y="69" text-anchor="middle">OLED</text><text class="t" x="347" y="82" text-anchor="middle">CONTROLLER</text><rect x="308" y="108" width="82" height="24" rx="4" fill="#120e07" stroke="#6a5830"/><text class="tg" x="349" y="124" text-anchor="middle">7 × 6 = 42</text><path d="M349 94v14" stroke="#6a5830"/><circle r="4.5" fill="#f3dba0"><animateMotion dur="3.2s" repeatCount="indefinite" path="M20 72H388"/></circle></svg><span class="animcap">Illustrative animation</span></div>
+        <ul>
+          <li>Will deliver fully synthesizable Verilog modules for the control FSM and the arithmetic datapath.</li>
+          <li>Built entirely from small, hand-written finite state machines connected by simple handshakes: a keypad scanner, a calculator controller, a binary-to-BCD converter and an OLED display controller.</li>
+        </ul>
+        <div class="techs"><span class="tech">Verilog HDL</span><span class="tech">Xilinx Vivado</span><span class="tech">ZedBoard FPGA</span><span class="tech">Digilent Pmod KYPD 4×4</span></div>
+      </article>
+
+      <article class="card" data-t="fpga">
+        <div class="ctop"><div class="meta"><span class="pill">Team of 3</span></div></div>
+        <h3>Timing-Constrained Implementation of the Non-Restoring Square Root Algorithm</h3>
+        <div class="anim" aria-hidden="true"><div class="sqrt"><div class="bits"><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span><span class="bit">0</span></div><span class="arr">→ √ →</span><span class="root">0</span><span class="eq">N = 0 → ⌊√N⌋ = 0 · all 16 inputs</span></div><span class="animcap">Illustrative animation</span></div>
+        <ul>
+          <li>Developed synthesizable Verilog RTL for a 4-bit non-restoring square root algorithm and verified all 16 input cases.</li>
+          <li>Implemented the design on the DE2-115 FPGA, with switch inputs and real-time output on 7-segment displays.</li>
+        </ul>
+        <div class="techs"><span class="tech">Verilog HDL</span><span class="tech">Xilinx Vivado</span><span class="tech">DE2-115 FPGA</span></div>
+      </article>
+
+      <article class="card" data-t="embedded">
+        <div class="ctop"><div class="meta"><span class="pill">Team of 4</span></div></div>
+        <h3>Fully Autonomous Robotic Lawn Mower</h3>
+        <div class="anim" aria-hidden="true"><svg viewBox="0 0 400 150" role="img"><rect x="12" y="14" width="376" height="122" rx="6" fill="#0d140c" stroke="#2c2618"/><rect x="12" y="14" width="376" height="12.5" fill="#101a0f"/><rect x="12" y="39" width="376" height="12.5" fill="#101a0f"/><rect x="12" y="64" width="376" height="12.5" fill="#101a0f"/><rect x="12" y="89" width="376" height="12.5" fill="#101a0f"/><rect x="12" y="114" width="376" height="12.5" fill="#101a0f"/><path pathLength="100" d="M30 30H370V55H30V80H370V105H30" fill="none" stroke="#c9a45c" stroke-opacity=".45" stroke-width="10" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="10s" repeatCount="indefinite"/></path><g><animateMotion dur="10s" repeatCount="indefinite" rotate="auto" path="M30 30H370V55H30V80H370V105H30"/><polygon points="8,0 60,-16 60,16" fill="#e9cd8f" opacity=".14"/><circle class="ping" cx="20" cy="0" r="18" fill="none" stroke="#e9cd8f"/><rect x="-11" y="-7" width="22" height="14" rx="3" fill="#f3dba0" stroke="#c9a45c"/></g><text class="t" x="20" y="128">ultrasonic + IR sensing · camera navigation</text></svg><span class="animcap">Illustrative animation</span></div>
+        <ul>
+          <li>Uses a Raspberry Pi as the central processing unit and applies computer vision techniques for navigation.</li>
+          <li>Combines ultrasonic and infrared sensors to detect obstacles and navigate precisely, with intelligent power management that optimizes battery use for longer autonomous operation.</li>
+        </ul>
+        <div class="techs"><span class="tech">Raspberry Pi 4</span><span class="tech">Arduino UNO</span><span class="tech">L298 motor driver</span><span class="tech">OpenCV</span><span class="tech">Camera &amp; sensors</span><span class="tech">Solar panel</span></div>
+      </article>
+
+      <article class="card" data-t="embedded">
+        <div class="ctop"><div class="meta"><span class="pill">Team of 4</span></div></div>
+        <h3>Multi-feed Instant Home Automation IoT System</h3>
+        <div class="anim" aria-hidden="true"><svg viewBox="0 0 400 150" role="img"><rect class="nd" style="--d:0" x="14" y="52" width="58" height="46" rx="8"/><text class="tg" x="43" y="78" text-anchor="middle">BLYNK</text><text class="t" x="43" y="89" text-anchor="middle">APP</text><rect class="nd" style="--d:1" x="150" y="52" width="82" height="46" rx="8"/><text class="tg" x="191" y="73" text-anchor="middle">ESP8266</text><text class="t" x="191" y="85" text-anchor="middle">Wi-Fi node</text><path d="M72 66H150M150 84H72" stroke="#6a5830"/><path d="M232 66H318M318 84H232" stroke="#6a5830"/><circle class="halo" cx="346" cy="75" r="26" fill="#f3dba0"/><circle class="bulb" cx="346" cy="70" r="12" stroke-width="1.4"/><path d="M340 86h12M342 91h8" stroke="#6a5830" stroke-width="2" stroke-linecap="round"/><circle r="3.5" fill="#f3dba0"><animateMotion dur="2.4s" repeatCount="indefinite" path="M72 66H150"/></circle><circle r="3.5" fill="#f3dba0"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M232 66H318"/></circle><circle r="3.5" fill="#9b927f"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M318 84H232"/></circle><circle r="3.5" fill="#9b927f"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M150 84H72"/></circle><text class="t" x="111" y="58" text-anchor="middle" style="font-size:7px">command</text><text class="t" x="111" y="100" text-anchor="middle" style="font-size:7px">feedback</text><text class="t" x="346" y="122" text-anchor="middle">appliance</text></svg><span class="animcap">Illustrative animation</span></div>
+        <ul>
+          <li>Built a multi-feed home automation system with bi-directional control.</li>
+        </ul>
+        <div class="techs"><span class="tech">ESP8266</span><span class="tech">IoT</span><span class="tech">Blynk</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.sk h3{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk li{display:flex;align-items:center;gap:12px;font-size:19px}
+.sk li::before{content:"";width:14px;height:1px;background:var(--gold);flex:none}
+@media (max-width:900px){.sk{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="skills">
+  <div class="in">
+    <div class="hd"><h2>Skills &amp; interests</h2></div>
+    <div class="sk">
+      <article><h3>Core skills</h3><ul><li>Physical Design Flow</li><li>Digital Design</li><li>Physical Verification</li><li>Verilog HDL</li></ul></article>
+      <article><h3>EDA tools &amp; OS</h3><ul><li>Cadence Virtuoso</li><li>Xilinx Vivado</li><li>Basys 3 FPGA</li><li>Altium Designer</li><li>Linux</li></ul></article>
+      <article><h3>Fields of interest</h3><ul><li>Physical Design</li><li>Digital IC Design</li><li>ASIC Design</li><li>Static Timing Analysis (STA)</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.creds{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cred{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.cred .mono{color:var(--gold);font-size:12px}
+.cred h3{font-size:25px;line-height:1.15}
+.cred p{margin:0;color:var(--mute);font-size:17px}
+.sep{grid-column:1/-1;color:var(--mute);margin:8px 0 -4px}
+@media (max-width:820px){.creds{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="credentials">
+  <div class="in">
+    <div class="hd"><h2>Courses &amp; programs</h2></div>
+    <div class="creds">
+      <span class="mono sep">Courses &amp; certifications</span>
+      <article class="cred"><span class="mono">Coursera · University of Washington</span><h3>Machine Learning Specialization</h3><p>Certificate received.</p></article>
+      <article class="cred"><span class="mono">Coursera · Georgia Institute of Technology</span><h3>Control of Mobile Robots</h3><p>Course completed.</p></article>
+      <span class="mono sep">Selective programs</span>
+      <article class="cred"><span class="mono">Harvard University · 2023</span><h3>Aspire Leaders Program</h3><p>Accepted to the 2023 program, founded and conducted by Harvard University.</p></article>
+      <article class="cred"><span class="mono">Stanford Existential Risk Initiative</span><h3>SERI MATS online training phase</h3><p>Accepted to the online training phase led by John Wentworth.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.big{font-size:clamp(40px,7vw,96px);line-height:.98;text-transform:uppercase;max-width:12ch;margin:0 0 40px}
+.big em{color:var(--gold);font-style:italic}
+.rows{border-top:1px solid var(--line);max-width:780px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,color .25s;flex-wrap:wrap}
+a.row:hover{padding-left:16px;color:var(--gold2)}
+.row .mono{color:var(--mute)}
+.row>span:last-child{font-size:20px;word-break:break-all}
+.row .li{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #4a3d20;border-radius:8px;color:var(--gold2);transition:background .25s,color .25s}
+a.row:hover .li{background:var(--gold);color:#120e05}
+.sitefoot{padding:22px 20px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+</style>
+<section class="sec" id="contact">
+  <div class="in">
+    <div class="hd"><h2 style="font-size:clamp(24px,3vw,34px)">Contact</h2></div>
+    <p class="big">Let's build something <em>in silicon</em></p>
+    <div class="iconrow">
+      <div class="bigwrap">
+        <button type="button" class="bigico" aria-label="Show email address" aria-haspopup="true"><svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></button>
+        <div class="pop pop-l" role="group" aria-label="Email address"><div class="popin"><span class="val">kiran_m260402ec@nitc.ac.in</span><button type="button" class="copy" data-copy="kiran_m260402ec@nitc.ac.in" aria-label="Copy email address"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span class="lbl">Copy</span></button></div></div>
+      </div>
+      <div class="bigwrap">
+        <button type="button" class="bigico" aria-label="Show phone number" aria-haspopup="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+        <div class="pop pop-c" role="group" aria-label="Phone number"><div class="popin"><span class="val">+91 7306422403</span><button type="button" class="copy" data-copy="+91 7306422403" aria-label="Copy phone number"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span class="lbl">Copy</span></button></div></div>
+      </div>
+      <a class="bigico" href="https://linkedin.com/in/kiran-francis-aa026a18b" target="_blank" rel="noopener" aria-label="LinkedIn profile of Kiran Francis">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span class="tip tip-r">LinkedIn</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sitefoot">Kiran Francis // M.Tech VLSI // NIT Calicut // © 2026</footer>
+
+<script>
+
+/* Page background: chip floorplan with electrons on the buses */
+(function(){
+  var cv=document.getElementById('bg'),gl=document.getElementById('glow'),hd=document.querySelector('.top');
+  if(!cv)return;
+  var ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var W,H,Ht,PAR=160,tile,lanes=[],blocks=[],gutters=[],raf,prog=0,gx=-500,gy=-500,cx=-500,cy=-500,last=0;
+  var G=36,LS=5,NL=4,GOLD='201,164,92',ICE='111,208,255';
+  var NAMES=['ALU','SRAM','CTRL','DSP','I/O','PLL','ROM','FIFO','MAC','CACHE','BUS','REG'];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function chamf(t,x0,y0,x1,y1,c){t.beginPath();t.moveTo(x0+c,y0);t.lineTo(x1-c,y0);t.lineTo(x1,y0+c);t.lineTo(x1,y1-c);t.lineTo(x1-c,y1);t.lineTo(x0+c,y1);t.lineTo(x0,y1-c);t.lineTo(x0,y0+c);t.closePath()}
+  function rr(t,x,y,w,h,r){t.beginPath();if(t.roundRect)t.roundRect(x,y,w,h,r);else t.rect(x,y,w,h)}
+  function split(r,depth,minS){
+    var canV=r.w>2*minS+G,canH=r.h>2*minS+G;
+    if(!(canV||canH)||(depth>=2&&Math.random()<.25)){blocks.push(r);return}
+    var vert=(canV&&canH)?(r.w/r.h*(.8+Math.random()*.4)>1):canV,ratio=.36+Math.random()*.28;
+    if(vert){
+      var w1=Math.round(Math.max(minS,Math.min(r.w-G-minS,r.w*ratio-G/2))),x=r.x+w1+G/2;
+      gutters.push({v:true,x1:x,y1:r.y,x2:x,y2:r.y+r.h});
+      split({x:r.x,y:r.y,w:w1,h:r.h},depth+1,minS);split({x:r.x+w1+G,y:r.y,w:r.w-w1-G,h:r.h},depth+1,minS);
+    }else{
+      var h1=Math.round(Math.max(minS,Math.min(r.h-G-minS,r.h*ratio-G/2))),y=r.y+h1+G/2;
+      gutters.push({v:false,x1:r.x,y1:y,x2:r.x+r.w,y2:y});
+      split({x:r.x,y:r.y,w:r.w,h:h1},depth+1,minS);split({x:r.x,y:r.y+h1+G,w:r.w,h:r.h-h1-G},depth+1,minS);
+    }
+  }
+  function addLane(x1,y1,x2,y2,c){var l=Math.abs(x2-x1)+Math.abs(y2-y1);if(l<20)return;lanes.push({x1:x1,y1:y1,x2:x2,y2:y2,len:l,c:c,e:[rnd(0,1)],v:rnd(26,60),on:Math.random()<.35,dir:Math.random()<.5?1:-1})}
+  function build(){
+    var d=Math.min(devicePixelRatio||1,2),narrow=innerWidth<700;
+    W=innerWidth;H=innerHeight;Ht=H+PAR;
+    cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    tile=document.createElement('canvas');tile.width=W*d;tile.height=Ht*d;
+    var t=tile.getContext('2d');t.setTransform(d,0,0,d,0,0);
+    lanes=[];blocks=[];gutters=[];
+    var m=narrow?60:72,core={x:m,y:m,w:W-2*m,h:Ht-2*m},minS=narrow?120:180;
+    split(core,0,minS);
+    var offs=[];for(var k=0;k<NL;k++)offs.push((k-(NL-1)/2)*LS);
+    t.lineWidth=1;
+    /* pads and pad traces */
+    var padW=narrow?10:16,padH=narrow?7:9,padX=6,step=narrow?22:26,ringOut=m-G/2-(NL-1)*LS/2;
+    t.strokeStyle='rgba('+GOLD+',.17)';t.fillStyle='rgba('+GOLD+',.07)';
+    function pad(x,y,w,h){t.fillRect(x,y,w,h);t.strokeRect(x+.5,y+.5,w-1,h-1)}
+    var i;
+    for(i=28;i<Ht-24;i+=step){
+      pad(padX,i-padH/2,padW,padH);pad(W-padX-padW,i-padH/2,padW,padH);
+      t.strokeStyle='rgba('+GOLD+',.12)';
+      t.beginPath();t.moveTo(padX+padW,i);t.lineTo(ringOut,i);t.moveTo(W-padX-padW,i);t.lineTo(W-ringOut,i);t.stroke();
+      t.strokeStyle='rgba('+GOLD+',.17)';
+    }
+    for(i=28;i<W-24;i+=step){
+      pad(i-padH/2,padX,padH,padW);pad(i-padH/2,Ht-padX-padW,padH,padW);
+      t.strokeStyle='rgba('+GOLD+',.12)';
+      t.beginPath();t.moveTo(i,padX+padW);t.lineTo(i,ringOut);t.moveTo(i,Ht-padX-padW);t.lineTo(i,Ht-ringOut);t.stroke();
+      t.strokeStyle='rgba('+GOLD+',.17)';
+    }
+    /* ring bus */
+    offs.forEach(function(o){
+      var c=Math.random()<.2?ICE:GOLD,x0=m-G/2+o,y0=m-G/2+o,x1=m+core.w+G/2-o,y1=m+core.h+G/2-o;
+      t.strokeStyle='rgba('+c+',.12)';chamf(t,x0,y0,x1,y1,12);t.stroke();
+      addLane(x0+12,y0,x1-12,y0,c);addLane(x1,y0+12,x1,y1-12,c);addLane(x1-12,y1,x0+12,y1,c);addLane(x0,y1-12,x0,y0+12,c);
+    });
+    /* channel buses between blocks */
+    gutters.forEach(function(g){
+      var c=Math.random()<.22?ICE:GOLD;
+      offs.forEach(function(o){
+        t.strokeStyle='rgba('+c+',.12)';t.beginPath();
+        if(g.v){t.moveTo(g.x1+o,g.y1);t.lineTo(g.x1+o,g.y2);addLane(g.x1+o,g.y1,g.x1+o,g.y2,c)}
+        else{t.moveTo(g.x1,g.y1+o);t.lineTo(g.x2,g.y1+o);addLane(g.x1,g.y1+o,g.x2,g.y1+o,c)}
+        t.stroke();
+      });
+      /* taps into neighbouring blocks, ending in vias */
+      var len=g.v?g.y2-g.y1:g.x2-g.x1;
+      for(var p=30;p<len-30;p+=rnd(55,115)){
+        var side=Math.random()<.5?-1:1,o2=offs[side>0?NL-1:0],reach=G/2+9;
+        t.strokeStyle='rgba('+c+',.2)';t.fillStyle='rgba('+c+',.3)';t.beginPath();
+        var ex,ey;
+        if(g.v){var yy=g.y1+p;t.moveTo(g.x1+o2,yy);ex=g.x1+side*reach;ey=yy;t.lineTo(ex,ey)}
+        else{var xx=g.x1+p;t.moveTo(xx,g.y1+o2);ex=xx;ey=g.y1+side*reach;t.lineTo(ex,ey)}
+        t.stroke();t.beginPath();t.arc(ex,ey,2,0,6.283);t.fill();
+      }
+    });
+    /* blocks */
+    blocks.forEach(function(b,i){
+      b.name=NAMES[(i*5+Math.floor(rnd(0,3)))%NAMES.length];b.ph=rnd(0,6.28);b.sp=rnd(.18,.4);b.c=Math.random()<.25?ICE:GOLD;
+      var kind=i%3;
+      t.save();rr(t,b.x,b.y,b.w,b.h,7);t.clip();
+      t.fillStyle='rgba('+GOLD+',.025)';t.fillRect(b.x,b.y,b.w,b.h);
+      if(kind===0){t.strokeStyle='rgba('+GOLD+',.06)';t.beginPath();for(var yy=b.y+8;yy<b.y+b.h;yy+=7){t.moveTo(b.x,yy);t.lineTo(b.x+b.w,yy)}t.stroke();
+        t.strokeStyle='rgba('+GOLD+',.05)';t.beginPath();for(var xx=b.x+20;xx<b.x+b.w;xx+=rnd(38,80)){t.moveTo(xx,b.y);t.lineTo(xx,b.y+b.h)}t.stroke()}
+      else if(kind===1){t.fillStyle='rgba('+GOLD+',.09)';for(var yy2=b.y+14;yy2<b.y+b.h-6;yy2+=9)for(var xx2=b.x+10;xx2<b.x+b.w-6;xx2+=9)t.fillRect(xx2,yy2,2,2)}
+      else{t.strokeStyle='rgba('+GOLD+',.07)';t.beginPath();for(var xx3=b.x+6;xx3<b.x+b.w;xx3+=6){t.moveTo(xx3,b.y);t.lineTo(xx3,b.y+b.h)}t.stroke();
+        t.strokeStyle='rgba('+GOLD+',.05)';t.beginPath();for(var yy3=b.y+30;yy3<b.y+b.h;yy3+=rnd(30,60)){t.moveTo(b.x,yy3);t.lineTo(b.x+b.w,yy3)}t.stroke()}
+      t.restore();
+      t.strokeStyle='rgba('+GOLD+',.2)';rr(t,b.x+.5,b.y+.5,b.w-1,b.h-1,7);t.stroke();
+      t.font='500 10px "IBM Plex Mono",monospace';t.fillStyle='rgba('+GOLD+',.4)';t.textBaseline='top';
+      t.fillText(b.name,b.x+10,b.y+9);
+    });
+    /* die notch / marker */
+    t.strokeStyle='rgba('+GOLD+',.3)';t.beginPath();t.arc(m-G/2-2,m-G/2-2,0,0,0);t.stroke();
+  }
+  function lanePos(l,u){return[l.x1+(l.x2-l.x1)*u,l.y1+(l.y2-l.y1)*u]}
+  function draw(dt){
+    var yo=-prog*PAR;
+    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(tile,0,yo,W,Ht);
+    if(reduce)return;
+    var tm=last;
+    blocks.forEach(function(b){
+      var a=Math.pow(Math.max(0,Math.sin(tm*b.sp+b.ph)),24);
+      if(a<.02)return;
+      ctx.fillStyle='rgba('+b.c+','+(.03*a)+')';rr(ctx,b.x,b.y+yo,b.w,b.h,7);ctx.fill();
+      ctx.strokeStyle='rgba('+b.c+','+(.24*a)+')';ctx.lineWidth=1.3;ctx.stroke();
+    });
+    lanes.forEach(function(l){
+      if(!l.on)return;
+      for(var k=0;k<1;k++){
+        l.e[k]+=l.dir*l.v/l.len*dt;
+        if(l.e[k]>1.1)l.e[k]=-.1;else if(l.e[k]<-.1)l.e[k]=1.1;
+        for(var j=0;j<6;j++){
+          var u=l.e[k]-l.dir*j*.005;if(u<0||u>1)continue;
+          var q=lanePos(l,u),y=q[1]+yo;if(y<-4||y>H+4)continue;
+          ctx.fillStyle='rgba('+l.c+','+(.5*(1-j/6))+')';
+          ctx.beginPath();ctx.arc(q[0],y,1.7-j*.15,0,6.283);ctx.fill();
+        }
+      }
+    });
+  }
+  function onScroll(){
+    var sy=window.scrollY||0,max=document.documentElement.scrollHeight-innerHeight;
+    prog=max>0?Math.min(1,sy/max):0;
+    if(hd)hd.style.setProperty('--p',prog);
+    if(reduce)draw(0);
+  }
+  function loop(ts){
+    var dt=Math.min(.05,(ts-(loop.p||ts))/1000);loop.p=ts;last+=dt;
+    draw(dt);
+    cx+=(gx-cx)*.12;cy+=(gy-cy)*.12;
+    gl.style.transform='translate('+cx+'px,'+cy+'px)';
+    raf=requestAnimationFrame(loop);
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('pointermove',function(e){gx=e.clientX;gy=e.clientY;gl.classList.add('on')},{passive:true});
+  document.addEventListener('mouseleave',function(){gl.classList.remove('on')});
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();onScroll();if(reduce)draw(0)},200)});
+  document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);loop.p=0;if(!document.hidden&&!reduce)raf=requestAnimationFrame(loop)});
+  build();onScroll();
+  if(reduce)draw(0);else raf=requestAnimationFrame(loop);
+})();
+
+
+/* Copy buttons and tap-to-open pop-ups */
+(function(){
+  var wraps=[].slice.call(document.querySelectorAll('.bigwrap'));
+  function fallback(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);return ok;
+  }
+  function copy(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback(text)});
+    }
+    return Promise.resolve(fallback(text));
+  }
+  wraps.forEach(function(w){
+    var icon=w.querySelector('.bigico'),btn=w.querySelector('.copy'),lbl=btn.querySelector('.lbl'),t;
+    icon.addEventListener('click',function(e){
+      e.stopPropagation();var was=w.classList.contains('open');
+      wraps.forEach(function(x){x.classList.remove('open')});if(!was)w.classList.add('open');
+    });
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      copy(btn.getAttribute('data-copy')).then(function(ok){
+        btn.classList.add('done');lbl.textContent=ok?'Copied':'Press Ctrl+C';
+        if(!ok){var r=document.createRange();r.selectNodeContents(w.querySelector('.val'));var sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+        clearTimeout(t);t=setTimeout(function(){btn.classList.remove('done');lbl.textContent='Copy'},1800);
+      });
+    });
+  });
+  document.addEventListener('click',function(){wraps.forEach(function(x){x.classList.remove('open')})});
+})();
+
+/* Active nav link */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+})();
+
+/* Project filter */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.filters button'));
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-t')===f)});
+  })});
+})();
+
+/* Project cards: title first, details behind a button */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var n=0;
+  cards.forEach(function(c){
+    var h=c.querySelector('h3');if(!h)return;
+    var id='proj-'+(++n),body=document.createElement('div');
+    body.className='body';body.id=id;
+    var s=h.nextSibling;while(s){var nx=s.nextSibling;body.appendChild(s);s=nx}
+    var head=document.createElement('div');head.className='head';
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='more';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id);
+    btn.innerHTML='<span>Details</span><i></i>';
+    h.parentNode.insertBefore(head,h);head.appendChild(h);head.appendChild(btn);
+    c.appendChild(body);body.hidden=true;
+    btn.addEventListener('click',function(){set(c,body.hidden)});
+  });
+  function set(c,open){
+    var b=c.querySelector('.body'),btn=c.querySelector('.more');
+    b.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.firstChild.textContent=open?'Hide':'Details';
+  }
+  var f=document.querySelector('.filters');
+  var all=document.createElement('button');all.type='button';all.className='expall';all.textContent='Expand all';
+  var openAll=false;
+  all.addEventListener('click',function(){openAll=!openAll;cards.forEach(function(c){set(c,openAll)});all.textContent=openAll?'Collapse all':'Expand all'});
+  f.appendChild(all);
+})();
+
+
+/* Project animations */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduce){[].slice.call(document.querySelectorAll('.anim svg')).forEach(function(v){if(v.pauseAnimations)v.pauseAnimations()})}
+  var box=document.querySelector('.sqrt');if(!box)return;
+  var bits=[].slice.call(box.querySelectorAll('.bit')),root=box.querySelector('.root'),eq=box.querySelector('.eq'),n=0;
+  function show(){
+    for(var k=0;k<4;k++){var on=(n>>(3-k))&1;bits[k].textContent=on;bits[k].classList.toggle('on',!!on)}
+    var r=Math.floor(Math.sqrt(n));root.textContent=r;eq.textContent='N = '+n+' → ⌊√N⌋ = '+r+' · all 16 inputs';
+  }
+  show();
+  if(!reduce)setInterval(function(){if(box.offsetParent!==null){n=(n+1)%16;show()}},900);
+})();
+
+/* Live study: 4x4 array of adder cells with a signal wave */
+(function(){
+  var cv=document.getElementById('die');if(!cv)return;
+  var ctx=cv.getContext('2d'),W,H,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,raf,t0=performance.now(),lastT=0,hx=-999,hy=-999;
+  var GOLD='201,164,92',LIGHT='233,205,143',CY='111,208,255',CYL='190,235,255';
+  function size(){
+    var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    var s=Math.min(W,H),cell=s*.12,gap=s*.065,g=4*cell+3*gap,ox=(W-g)/2,oy=(H-g)/2;
+    var p=(t*1.15)%10,fs=Math.max(10,s*.024),ha=-1,hb=-1;
+    for(var ia=0;ia<4;ia++)for(var ib=0;ib<4;ib++){var qx=ox+ib*(cell+gap),qy=oy+ia*(cell+gap);if(hx>=qx&&hx<=qx+cell&&hy>=qy&&hy<=qy+cell){ha=ia;hb=ib}}
+    cv.style.cursor=ha>=0?'pointer':'default';
+    ctx.font='500 '+fs+'px "IBM Plex Mono",monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    function cx(j){return ox+j*(cell+gap)}
+    function cy(i){return oy+i*(cell+gap)}
+    /* wires */
+    ctx.lineWidth=1;
+    for(var j=0;j<4;j++){
+      var x=cx(j)+cell/2;
+      var hc=(j===hb);
+      ctx.strokeStyle=hc?'rgba('+CY+',.9)':'rgba('+GOLD+',.35)';ctx.beginPath();ctx.moveTo(x,cy(0)-s*.11);ctx.lineTo(x,cy(3)+cell+s*.11);ctx.stroke();
+      ctx.fillStyle=hc?'rgba('+CYL+',1)':'rgba('+GOLD+',.75)';ctx.fillText('A'+(3-j),x,cy(0)-s*.135);
+      ctx.fillText('P'+(7-j),x,cy(3)+cell+s*.135);
+    }
+    for(var i=0;i<4;i++){
+      var y=cy(i)+cell/2;
+      var hr=(i===ha);
+      ctx.strokeStyle=hr?'rgba('+CY+',.9)':'rgba('+GOLD+',.35)';ctx.beginPath();ctx.moveTo(cx(0)-s*.11,y);ctx.lineTo(cx(3)+cell+s*.11,y);ctx.stroke();
+      ctx.fillStyle=hr?'rgba('+CYL+',1)':'rgba('+GOLD+',.75)';ctx.fillText('B'+i,cx(0)-s*.14,y);
+      ctx.fillText('P'+i,cx(3)+cell+s*.14,y);
+    }
+    /* pulses on wires */
+    if(!reduce){
+      for(var j2=0;j2<4;j2++){var u=((t*.35+j2*.23)%1);var yy=cy(0)-s*.11+u*(g+s*.22);
+        ctx.fillStyle='rgba('+LIGHT+',.9)';ctx.beginPath();ctx.arc(cx(j2)+cell/2,yy,2.4,0,6.283);ctx.fill();}
+      for(var i2=0;i2<4;i2++){var v=((t*.3+i2*.27)%1);var xx=cx(0)-s*.11+v*(g+s*.22);
+        ctx.fillStyle='rgba('+LIGHT+',.9)';ctx.beginPath();ctx.arc(xx,cy(i2)+cell/2,2.4,0,6.283);ctx.fill();}
+    }
+    /* cells */
+    for(var a=0;a<4;a++)for(var b=0;b<4;b++){
+      var d=a+b,hov=(a===ha&&b===hb),glow=hov?1:(reduce?(d===3?1:0):Math.max(0,1-Math.abs(p-d)/1.3));
+      var x0=cx(b),y0=cy(a),r=cell*.14,main=hov?CY:GOLD,lite=hov?CYL:LIGHT;
+      ctx.save();
+      ctx.shadowColor='rgba('+main+',.9)';ctx.shadowBlur=(hov?30:22)*glow;
+      ctx.fillStyle='rgba(18,15,9,.96)';ctx.beginPath();ctx.roundRect(x0,y0,cell,cell,r);ctx.fill();
+      ctx.fillStyle='rgba('+main+','+(hov?.32:(.05+.3*glow))+')';ctx.fill();
+      ctx.strokeStyle='rgba('+((glow>.4||hov)?lite:main)+','+(.55+.45*glow)+')';ctx.lineWidth=hov?2:1.3;ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle='rgba('+lite+','+(.6+.4*glow)+')';ctx.fillText('FA',x0+cell/2,y0+cell/2);
+    }
+    if(ha>=0){
+      var msg='Full adder · row '+(ha+1)+', col '+(hb+1)+' · A'+(3-hb)+' × B'+ha;
+      var tw=ctx.measureText(msg).width+20,tx=Math.min(Math.max(cx(hb)+cell/2-tw/2,6),W-tw-6),ty=cy(ha)-fs*2.3;
+      if(ty<4)ty=cy(ha)+cell+8;
+      ctx.fillStyle='rgba(8,18,24,.95)';ctx.strokeStyle='rgba('+CY+',.8)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.roundRect(tx,ty,tw,fs*1.9,6);ctx.fill();ctx.stroke();
+      ctx.fillStyle='rgba('+CYL+',1)';ctx.textAlign='center';ctx.fillText(msg,tx+tw/2,ty+fs*.95);
+    }
+  }
+  function loop(ts){lastT=(ts-t0)/1000;draw(lastT);raf=requestAnimationFrame(loop)}
+  function start(){cancelAnimationFrame(raf);size();if(reduce)draw(0);else raf=requestAnimationFrame(loop)}
+  if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)}}
+  function pos(e){var r=cv.getBoundingClientRect();hx=e.clientX-r.left;hy=e.clientY-r.top;if(reduce)draw(0)}
+  cv.addEventListener('pointermove',pos);
+  cv.addEventListener('pointerleave',function(){hx=hy=-999;if(reduce)draw(0)});
+  start();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(start,150)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else if(!reduce)raf=requestAnimationFrame(loop)});
+})();
+</script>
+</body>
+</html>
