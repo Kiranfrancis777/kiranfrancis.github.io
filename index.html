@@ -500,6 +500,12 @@ a.row:hover{padding-left:16px;color:var(--gold2)}
 .row>span:last-child{font-size:20px;word-break:break-all}
 .row .li{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #4a3d20;border-radius:8px;color:var(--gold2);transition:background .25s,color .25s}
 a.row:hover .li{background:var(--gold);color:#120e05}
+@media (hover:hover){
+.card,.work,.job,.tl li,.sk article,.cred{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .25s,opacity .35s,filter .35s,background .35s;will-change:transform}
+.card:hover,.work:hover,.tl li:hover,.sk article:hover,.cred:hover,.job:hover{transform:scale(1.035);z-index:4;border-color:var(--gold);background:radial-gradient(130% 90% at 18% 0%,rgba(111,208,255,.08),transparent 62%),linear-gradient(180deg,#181409,#100d08);box-shadow:0 30px 60px -22px rgba(0,0,0,.9),0 0 0 1px rgba(233,205,143,.3),0 0 46px -6px rgba(111,208,255,.5),0 0 100px -22px rgba(111,208,255,.32)}
+.card.wide:hover,.job:hover{transform:scale(1.02)}
+.grid:has(.card:hover) .card:not(:hover),.works:has(.work:hover) .work:not(:hover),.tl:has(li:hover) li:not(:hover),.sk:has(article:hover) article:not(:hover),.creds:has(.cred:hover) .cred:not(:hover){opacity:.62;transform:scale(.985);filter:saturate(.75)}
+}
 .sitefoot{padding:22px 20px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 </style>
 <section class="sec" id="contact">
